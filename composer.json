@@ -1,0 +1,57 @@
+{
+    "name": "gogh-idawoodjee/shortcode",
+    "description": "Encode integers and UUIDs to short, URL-safe Base62 strings and back.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "base62",
+        "shortcode",
+        "uuid",
+        "short-url",
+        "encoder"
+    ],
+    "authors": [
+        {
+            "name": "Ish Dawoodjee",
+            "homepage": "https://github.com/gogh-idawoodjee"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-bcmath": "*"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GoghIdawoodjee\\ShortCode\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GoghIdawoodjee\\ShortCode\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "GoghIdawoodjee\\ShortCode\\ShortCodeServiceProvider"
+            ],
+            "aliases": {
+                "ShortCode": "GoghIdawoodjee\\ShortCode\\Facades\\ShortCode"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
